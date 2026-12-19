@@ -1,0 +1,17 @@
+Metadata-Version: 2.4
+Name: minigpt-wids60
+Version: 0.1.0
+Summary: WiDS 6.0 starter repo - build your own mini-GPT
+Requires-Python: >=3.10
+Requires-Dist: torch>=2.1
+Requires-Dist: numpy
+Requires-Dist: pyyaml
+Requires-Dist: matplotlib
+Requires-Dist: tqdm
+Provides-Extra: serve
+Requires-Dist: gradio>=4.0; extra == "serve"
+Provides-Extra: track
+Requires-Dist: wandb; extra == "track"
+Provides-Extra: fast-tok
+Requires-Dist: tokenizers; extra == "fast-tok"
+Requires-Dist: tiktoken; extra == "fast-tok"

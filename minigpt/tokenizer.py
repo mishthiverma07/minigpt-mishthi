@@ -131,19 +131,47 @@ class BPETokenizer:
         The reference implementation is ~25 lines. Write it yourself; compare
         wall-clock time against `tokenizers` / `tiktoken` afterwards.
         """
+
         n_merges = vocab_size - 256
         if n_merges < 1:
             raise ValueError("vocab_size must be > 256")
 
-        # ---- naive starting point: no merges (pure bytes) ----
         merges: list[tuple[int, int]] = []
 
-        # TODO: implement the merge loop here.
-        raise NotImplementedError(
-            "Implement BPETokenizer.train (Week 1 deliverable). "
-            "Until then, use CharTokenizer or pass a pre-trained merge list."
-        )
+        words = Counter()
+        for w in cls._split_words(text):
+            words[tuple(b[0] for b in w)] += 1
 
+        for i in range(n_merges):
+            pair_counts = Counter()
+            for word, freq in words.items():
+                for pair in zip(word, word[1:]):
+                    pair_counts[pair] += freq
+            if not pair_counts:
+                break
+
+            best = max(pair_counts, key=pair_counts.get)
+            merges.append(best)
+            new_id = 256 + i
+
+            new_words = Counter()
+            for word, freq in words.items():
+                merged = []
+                j = 0
+                while j < len(word):
+                    if j < len(word) - 1 and (word[j], word[j + 1]) == best:
+                        merged.append(new_id)
+                        j += 2
+                    else:
+                        merged.append(word[j])
+                        j += 1
+                new_words[tuple(merged)] += freq
+            words = new_words
+
+            if verbose and i % 100 == 0:
+                print(f"merge {i}/{n_merges}: {best} -> {new_id}")
+
+        return cls(merges)
     # -------------------------------------------------------------- encode/decode
     def _encode_word(self, word: tuple[bytes, ...]) -> list[int]:
         """Encode one pre-tokenised word by greedily applying learned merges.

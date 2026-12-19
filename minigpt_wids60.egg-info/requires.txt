@@ -1,0 +1,15 @@
+torch>=2.1
+numpy
+pyyaml
+matplotlib
+tqdm
+
+[fast-tok]
+tokenizers
+tiktoken
+
+[serve]
+gradio>=4.0
+
+[track]
+wandb
