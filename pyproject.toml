@@ -1,0 +1,21 @@
+[project]
+name = "minigpt-wids60"
+version = "0.1.0"
+description = "WiDS 6.0 starter repo - build your own mini-GPT"
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.1",
+    "numpy",
+    "pyyaml",
+    "matplotlib",
+    "tqdm",
+]
+
+[project.optional-dependencies]
+# Week 4: serving + tracking
+serve = ["gradio>=4.0"]
+track = ["wandb"]
+fast-tok = ["tokenizers", "tiktoken"]
+
+[tool.setuptools.packages.find]
+include = ["minigpt*"]

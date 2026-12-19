@@ -1,0 +1,14 @@
+# Minimal CPU install (PyTorch 2.1+; Python 3.10–3.12 recommended)
+torch>=2.1
+numpy>=1.24
+PyYAML>=6.0
+matplotlib>=3.7
+tqdm>=4.65
+
+# Optional extras for the project milestones:
+# datasets>=2.18       # TinyStories streaming/download
+# gradio>=4.0          # Week 4 demo (pip install -e '.[serve]')
+# wandb>=0.16          # experiment tracking (pip install -e '.[track]')
+# tokenizers>=0.15     # fast comparison tokenizer
+# tiktoken>=0.6        # GPT-2 tokenizer comparison
+# pytest>=7.4          # tests (pip install pytest)

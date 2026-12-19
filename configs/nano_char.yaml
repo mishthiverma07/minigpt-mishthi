@@ -1,0 +1,30 @@
+# ---- light, CPU-runnable smoke test config (char-level, Shakespeare-style) ----
+model:
+  vocab_size: 0            # 0 = adopt tokenizer vocab size automatically
+  block_size: 64
+  n_layer: 2
+  n_head: 2
+  n_embd: 64
+  dropout: 0.0
+  bias: false
+  norm: layernorm
+  pos_emb: learned
+  mlp_ratio: 4.0
+  tie_embeddings: true
+
+train:
+  out_dir: runs/nano_char
+  data_dir: data/shakespeare_char
+  batch_size: 32
+  grad_accum_steps: 1
+  max_iters: 500
+  eval_interval: 100
+  eval_iters: 20
+  lr: 1.0e-3
+  min_lr: 1.0e-4
+  warmup_iters: 50
+  weight_decay: 0.1
+  grad_clip: 1.0
+  device: auto
+  dtype: auto
+  seed: 1337

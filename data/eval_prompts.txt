@@ -1,0 +1,6 @@
+# Fixed prompts for Week 4 sampling evaluations. One prompt per line; comments ignored.
+Once upon a time
+The little girl
+Tom was scared
+At the park, the dog
+Lily found a box
