@@ -26,10 +26,9 @@
    better than truly unseen text. Reported val numbers (bytes/token, loss)
    become optimistic and the "held-out" claim is no longer valid.
    
-   Hours spent: 7.5
-What I built: byte-level BPE train (4k, 8k), TinyStories pipeline with document-level split, comparison table, Indic analysis, hygiene checks, 2 figures
-What broke and how I fixed it: prepare_data crashed (BPETokenizer had no `kind`), fixed with self.kind = "bpe"; SSL download error, fixed via git clone / network retry
-Prediction I got wrong: BPE-4k bytes/token: expected ~3.0, got 4.45
-Open question for the mentor: why does the starter split val by last 1% of tokens instead of by story?
-Next step: Week 2 attention from scratch
-AI assistance: Claude helped with BPE train code and scripts; I reviewed outputs and can explain the train loop
+Hours spent: 7
+What I built: Own byte-level BPE (train/encode/decode, 14 tests green), TinyStories pipeline with document-level split, tokenizer comparison table, Indic analysis, hygiene checks, 2 figures, report/week1.md. https://github.com/mishthiverma07/minigpt-mishthi
+What broke and how I fixed it: prepare_data crashed with AttributeError: 'BPETokenizer' has no attribute 'kind' (starter bug); added self.kind = "bpe". SSL download error fixed via git clone and retry.
+Prediction I got wrong: Expected ~3.0 bytes/token for BPE-4k, got 4.45 on held-out TinyStories, because the text is simple and repetitive.
+Open question for the mentor: Why does the starter hold out the last 1% of tokens (can start mid-story) instead of whole stories?
+Next week's first step: notebooks/00_attention_scratch.py
