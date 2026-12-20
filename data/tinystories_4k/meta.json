@@ -1,0 +1,18 @@
+{
+  "chars": 20575669,
+  "words": 4022085,
+  "unique_chars": 98,
+  "bytes_utf8": 20604910,
+  "vocab_size": 4096,
+  "tokenizer": "bpe",
+  "train_tokens": 4603878,
+  "val_tokens": 58228,
+  "n_stories": 23112,
+  "n_val_stories": 231,
+  "split": "document-level (last 1% of stories)",
+  "duplicate_docs": 0,
+  "exact_dup_val_in_train": 0,
+  "leak_spans_checked": 6264,
+  "leak_spans_found": 222,
+  "tokenizer_trained_on": "first 5M chars of train corpus"
+}

@@ -86,6 +86,7 @@ class BPETokenizer:
         self.b2u = bytes_to_unicode()
         self.u2b = {v: k for k, v in self.b2u.items()}
         self.special_tokens = special_tokens or {}
+        self.kind = "bpe"
         self._rebuild_cache()
 
     # -------------------------------------------------------------- helpers
