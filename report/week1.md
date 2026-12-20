@@ -60,7 +60,7 @@ Hindi has rich inflection (करता/करती/करते/करें�
 ## Reproduction
 python -m scripts.prepare_data --dataset tinystories --max-mb 20 --tokenizer bpe --vocab-size 4096
 python hygiene.py ; python compare.py ; python figs.py
-Commit: <git rev-parse --short HEAD ka output>
+Commit: <git rev-parse --short HEAD output>
 
 ## Notes
 - Bug found in starter: `BPETokenizer` had no `kind` attribute, so `prepare_data` crashed at the print line; fixed with `self.kind = "bpe"`.
