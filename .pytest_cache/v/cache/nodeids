@@ -1,0 +1,16 @@
+[
+  "tests/test_core.py::test_attention_is_causal",
+  "tests/test_core.py::test_attention_mask_blocks_future",
+  "tests/test_core.py::test_attention_rows_sum_to_one",
+  "tests/test_core.py::test_bpe_roundtrip_with_known_merges",
+  "tests/test_core.py::test_bpe_two_merges_compose",
+  "tests/test_core.py::test_byte_map_is_bijective",
+  "tests/test_core.py::test_char_roundtrip",
+  "tests/test_core.py::test_forward_shapes_and_loss",
+  "tests/test_core.py::test_generate_respects_block_size",
+  "tests/test_core.py::test_initial_loss_is_close_to_uniform",
+  "tests/test_core.py::test_loss_backward_reaches_all_params",
+  "tests/test_core.py::test_param_count_matches_rough_formula",
+  "tests/test_core.py::test_top_p_keeps_mass",
+  "tests/test_core.py::test_weight_tying"
+]
