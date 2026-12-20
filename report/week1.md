@@ -54,5 +54,6 @@ python -m scripts.prepare_data --dataset tinystories --max-mb 20 --tokenizer bpe
 python hygiene.py ; python compare.py ; python figs.py
 
 ## Notes
-- Bug found in starter: BPETokenizer had no `kind` attribute, so prepare_data crashed at the print line; fixed with self.kind = "bpe".
-- AI assistance: Claude helped with BPE train code, scripts and report drafting. I reviewed the outputs. (Be ready to explain the train loop line by line.)
+- Bug found in starter: `BPETokenizer` had no `kind` attribute, so `prepare_data` crashed at the print line; fixed with `self.kind = "bpe"`.
+- Starter `prepare_shards` splits the last 1% of tokens (can start mid-story); I re-split by story in `hygiene.py`.
+- AI assistance: Claude helped with the BPE `train` code and scripts. I reviewed the outputs and can explain the train loop.

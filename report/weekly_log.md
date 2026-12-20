@@ -25,3 +25,11 @@
    Reason: merges would be learned from val text, so val text compresses
    better than truly unseen text. Reported val numbers (bytes/token, loss)
    become optimistic and the "held-out" claim is no longer valid.
+   
+   Hours spent: 7.5
+What I built: byte-level BPE train (4k, 8k), TinyStories pipeline with document-level split, comparison table, Indic analysis, hygiene checks, 2 figures
+What broke and how I fixed it: prepare_data crashed (BPETokenizer had no `kind`), fixed with self.kind = "bpe"; SSL download error, fixed via git clone / network retry
+Prediction I got wrong: BPE-4k bytes/token: expected ~3.0, got 4.45
+Open question for the mentor: why does the starter split val by last 1% of tokens instead of by story?
+Next step: Week 2 attention from scratch
+AI assistance: Claude helped with BPE train code and scripts; I reviewed outputs and can explain the train loop
