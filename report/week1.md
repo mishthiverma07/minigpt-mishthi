@@ -5,6 +5,7 @@
 - BPE trained on the first 5M chars of this corpus; vocab 4096 and 8192, byte-level, own implementation.
 - Split: document-level, last 1% of stories = val (231 stories). Tokens: train 4,603,878 / val 58,228 (BPE-4k).
 - Comparison text: 200 KB (200,664 B) from the HF TinyStories *validation* split (never used for training).
+- Hardware: laptop CPU (no GPU). Seed: BPE training has no random component, so the same corpus stream gives the same merges.
 
 ## Tokenizer comparison (held-out 200 KB)
 | Tokenizer | Vocab | bytes/token | tokens | encode time (s) | round-trip ok? |
@@ -49,10 +50,19 @@ Mean tokens per sentence: char 45.0 vs BPE 11.5 (about 3.9x shorter; 5,524 held-
 ## Why a word-level tokenizer breaks for Hindi
 Hindi has rich inflection (करता/करती/करते/करेंगे ...), so the word vocabulary explodes and many valid forms are rare or unseen, which turns into <UNK> or a huge embedding table. Spelling variants, compounds, and transliterated English words make it worse. Byte-level BPE avoids all of this since nothing is out-of-vocabulary.
 
+## Limitations
+- Only a 20 MB TinyStories subset; BPE merges learned from its first 5M chars, so numbers may shift on the full corpus.
+- Indic sample is tiny (6-7 sentences per language, drafted with AI help), so those bytes/token values are indicative, not precise.
+- 40-char leakage check uses non-overlapping spans and I did not inspect the hits.
+- Encode times are single runs on a laptop CPU.
+- Epoch wall-clock for 4k vs 8k was not measured (needs model training).
+
 ## Reproduction
 python -m scripts.prepare_data --dataset tinystories --max-mb 20 --tokenizer bpe --vocab-size 4096
 python hygiene.py ; python compare.py ; python figs.py
+Commit: 5777ab8b
 
 ## Notes
-- Bug found in starter: BPETokenizer had no `kind` attribute, so prepare_data crashed at the print line; fixed with self.kind = "bpe".
-- AI assistance: Claude helped with BPE train code, scripts and report drafting. I reviewed the outputs. (Be ready to explain the train loop line by line.)
+- Bug found in starter: `BPETokenizer` had no `kind` attribute, so `prepare_data` crashed at the print line; fixed with `self.kind = "bpe"`.
+- Starter `prepare_shards` splits the last 1% of tokens (can start mid-story); I re-split by story in `hygiene.py`.
+- AI assistance: Claude helped with the BPE `train` code and scripts. I reviewed the outputs and can explain the train loop.
