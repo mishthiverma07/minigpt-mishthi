@@ -1,4 +1,4 @@
-# Week 1 Predictions (written before running experiments)
+﻿# Week 1 Predictions (written before running experiments)
 
 1. Bytes/token for BPE-4k on English TinyStories: ~3.0
    Reason: TinyStories has very simple, repetitive English, so common words
@@ -40,3 +40,38 @@ Next week's first step: notebooks/00_attention_scratch.py
 3. Attention (T^2*C) overtakes MLP (T*C^2) roughly when T > C, i.e. T around 192 (constants shift this somewhat).
 4. Doubling n_layer roughly doubles block parameters (embeddings stay fixed), so total params go up a bit less than 2x. Loss improves only slightly per doubling at this scale.
 5. temperature=0.1 gives repetition (near-greedy), temperature=2.0 gives word salad.
+
+Week 2
+Hours spent (target 6-8): 8
+Branch / commit: week2 / 96d3a242
+
+What I built (link to code):
+- Attention implementation and shape annotations: notebooks/00_attention_scratch.py, minigpt/model.py
+- Causality test: tests/test_my_causal.py
+- Broken-mask experiment: scripts/broken_mask_experiment.py
+- Sampling and attention analysis: scripts/sample.py, scripts/analyze_attention.py
+- Reports and figures: report/week2.md, report/figures/
+- GitHub: https://github.com/mishthiverma07/minigpt-mishthi/tree/week2
+
+What broke, the smallest reproducer, and how I fixed it:
+- Sampling with top_k=0 caused an IndexError because the code attempted to access the last element of an empty top-k result.
+- Reproducer: run scripts/sample.py with --top-k 0.
+- Fix: apply top-k filtering only when top_k is not None and top_k > 0.
+- The attention plotting script also initially had an encoding issue; I saved it using UTF-8.
+
+Prediction I got wrong (what I expected -> what happened -> why):
+- I did not identify a clearly falsified Week 2 prediction from the experiments performed. The sampling prediction was supported by the outputs. The attention-versus-MLP cost and model-depth predictions were not independently benchmarked, so they remain unverified.
+
+One number I trust (metric + tokenizer + eval split):
+- Best validation loss: 1.7983, using the character-level tokenizer, on the held-out Shakespeare validation split of 11,153 tokens (best checkpoint at step 4900).
+
+Open question for mentor:
+- How can attention heads be interpreted more reliably across multiple prompts rather than drawing conclusions from one example?
+
+Next week's first step:
+- Review the Week 2 implementation and prepare the GitHub PR and demonstration video.
+
+AI / external code assistance used (where, and how verified):
+- Used Claude and ChatGPT for implementation guidance, debugging, PowerShell commands, experiment analysis and report drafting.
+- Verified changes by running the project tests (15 passed in the targeted test run), checking the causal-mask perturbation experiment, generating 60 sampling outputs, and inspecting the generated figures and training logs.
+
