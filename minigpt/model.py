@@ -219,7 +219,7 @@ class MiniGPT(nn.Module):
             idx_cond = idx[:, -self.cfg.block_size :]
             logits, _ = self(idx_cond)
             logits = logits[:, -1, :] / max(temperature, 1e-6)          # (B,vocab)
-            if top_k is not None:
+            if top_k is not None and top_k > 0:
                 kth = torch.topk(logits, min(top_k, logits.size(-1))).values[:, [-1]]
                 logits = torch.where(logits < kth, torch.full_like(logits, float("-inf")), logits)
             if top_p is not None:
@@ -252,3 +252,4 @@ def _top_p_filter(logits: torch.Tensor, p: float) -> torch.Tensor:
 
 def build_model(cfg: ModelConfig) -> MiniGPT:
     return MiniGPT(cfg)
+
