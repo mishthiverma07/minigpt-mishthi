@@ -32,3 +32,11 @@ What broke and how I fixed it: prepare_data crashed with AttributeError: 'BPETok
 Prediction I got wrong: Expected ~3.0 bytes/token for BPE-4k, got 4.45 on held-out TinyStories, because the text is simple and repetitive.
 Open question for the mentor: Why does the starter hold out the last 1% of tokens (can start mid-story) instead of whole stories?
 Next week's first step: notebooks/00_attention_scratch.py
+
+# Week 2 Predictions (written before running)
+
+1. Step-0 loss ~4.17 (ln 65). If it were 1.2, labels would be misaligned (model sees the token it must predict).
+2. No causal mask: train loss goes down (b is wrong) toward ~0 because each position can read the target token. Val loss becomes meaningless for the same reason, the model is cheating, not learning language.
+3. Attention (T^2*C) overtakes MLP (T*C^2) roughly when T > C, i.e. T around 192 (constants shift this somewhat).
+4. Doubling n_layer roughly doubles block parameters (embeddings stay fixed), so total params go up a bit less than 2x. Loss improves only slightly per doubling at this scale.
+5. temperature=0.1 gives repetition (near-greedy), temperature=2.0 gives word salad.
