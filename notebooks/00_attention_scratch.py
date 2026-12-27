@@ -20,10 +20,9 @@ def my_softmax(x: torch.Tensor, dim: int = -1) -> torch.Tensor:
 
     🧩 TODO 1: implement it. No F.softmax allowed.
     """
-    # x_shifted = ...
-    # e = ...
-    # return ...
-    return F.softmax(x, dim=dim)  # <-- replace this cheat
+    x_shifted = x - x.max(dim=dim, keepdim=True).values
+    e = torch.exp(x_shifted)
+    return e / e.sum(dim=dim, keepdim=True)
 
 
 x = torch.tensor([[1.0, 2.0, 3.0], [0.0, 0.0, 0.0], [10.0, 10.0, 10.0]])
@@ -44,7 +43,7 @@ def scaled_dot_product_attention(q, k, v, causal: bool = True):
     and not by D (hint: variance of a dot product of D iid ~N(0,1) entries).
     """
     T = q.shape[-2]
-    scores = torch.zeros(q.shape[:-2] + (T, T))  # <-- replace
+    scores = (q @ k.transpose(-2, -1)) / math.sqrt(q.shape[-1])
     # scores = ...
     if causal:
         mask = torch.tril(torch.ones(T, T, dtype=torch.bool))

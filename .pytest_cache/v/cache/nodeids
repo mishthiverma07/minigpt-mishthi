@@ -12,5 +12,6 @@
   "tests/test_core.py::test_loss_backward_reaches_all_params",
   "tests/test_core.py::test_param_count_matches_rough_formula",
   "tests/test_core.py::test_top_p_keeps_mass",
-  "tests/test_core.py::test_weight_tying"
+  "tests/test_core.py::test_weight_tying",
+  "tests/test_my_causal.py::test_changing_position_5_leaves_0_to_4_bit_identical"
 ]
