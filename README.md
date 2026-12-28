@@ -29,8 +29,8 @@ See the copy-paste-ready course pages in `../notion/` for objectives, resources,
 Python 3.10–3.12 is recommended. Python 3.13 may work but package wheels vary by platform.
 
 ```bash
-git clone <YOUR-FORK-URL> minigpt-yourname
-cd minigpt-yourname
+git clone https://github.com/mishthiverma07/minigpt-mishthi.git minigpt-mishthi
+cd minigpt-mishthi
 python -m venv .venv
 # macOS/Linux: source .venv/bin/activate
 # Windows PowerShell: .venv\Scripts\Activate.ps1
